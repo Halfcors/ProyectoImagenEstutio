@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{plantilla/plantillaui}">
+<section layout:fragment="espaciopaginas">
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12 d-flex justify-content-between align-items-center my-3">
+                <h3 class="mb-0">Nuevo Pedido</h3>
+                <a th:href="@{/pedido/listar}" class="btn btn-outline-secondary">← Volver a lista</a>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <form th:action="@{/pedido/guardar}" th:object="${pedido}" method="post">
+
+                            <div class="mb-3">
+                                <label class="form-label">Descripción</label>
+                                <input class="form-control" type="text" th:field="*{descripcion}" placeholder="Descripción del pedido" required>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Tipo</label>
+                                    <select class="form-select" th:field="*{tipo}" required>
+                                        <option value="" disabled th:if="${pedido == null}">-- Seleccione tipo --</option>
+                                        <option value="COPIAS">COPIAS</option>
+                                        <option value="DISENIO">DISEÑO</option>
+                                        <option value="IMPRESION">IMPRESIÓN</option>
+                                        <option value="ANILLADO">ANILLADO</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label">Cantidad</label>
+                                    <input class="form-control" type="number" th:field="*{cantidad}" min="1" required>
+                                </div>
+
+                                <div class="col-md-3 mb-3">
+                                    <label class="form-label">Cliente</label>
+                                    <select class="form-select" th:field="*{cliente.id}" required>
+                                        <option value="" disabled th:if="${pedido == null}">-- Seleccione cliente --</option>
+                                        <option th:each="c : ${clientes}" th:value="${c.id}" th:text="${c.nombre}"></option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <hr/>
+
+                            <div class="row">
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Tamaño de papel</label>
+                                    <select class="form-select" th:field="*{tamanoPapel}">
+                                        <option value="">-- Seleccione tamaño --</option>
+                                        <option value="A4">A4</option>
+                                        <option value="A3">A3</option>
+                                        <option value="OFICIO">Oficio</option>
+                                        <option value="CARTA">Carta</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Impresión</label>
+                                    <select class="form-select" th:field="*{tipoImpresion}">
+                                        <option value="">-- Seleccione --</option>
+                                        <option value="UNA_CARA">Una cara</option>
+                                        <option value="DOBLE_CARA">Doble cara</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-4 mb-3">
+                                    <label class="form-label">Anillado</label>
+                                    <select class="form-select" th:field="*{tipoAnillado}">
+                                        <option value="NO_APLICA">No aplica</option>
+                                        <option value="PLASTICO">Plástico</option>
+                                        <option value="METALICO">Metálico</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Color</label>
+                                    <select class="form-select" th:field="*{color}">
+                                        <option value="">-- Seleccione color --</option>
+                                        <option value="BN">Blanco y Negro</option>
+                                        <option value="COLOR">Color</option>
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Fecha de entrega</label>
+                                    <input class="form-control" th:field="*{fechaEntrega}" type="date" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label">Observaciones</label>
+                                <textarea class="form-control" th:field="*{observacionesPedido}" rows="3"
+                                          placeholder="Ej: urgencia, referencias, instrucciones..."></textarea>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary" type="submit">Guardar pedido</button>
+                                <a th:href="@{/pedido/listar}" class="btn btn-outline-secondary">Cancelar</a>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL DERECHO (preview / ayuda rapida) -->
+            <div class="col-lg-4 mt-3 mt-lg-0">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Ayuda rápida</h5>
+                        <p class="card-text small text-muted">
+                            - Para <strong>Copias/Impresión</strong> indica tamaño, color y si es doble cara. <br/>
+                            - Para <strong>Anillado</strong> elige tipo de anillado. <br/>
+                            - Para <strong>Diseño</strong> usa observaciones para detalles creativos.
+                        </p>
+
+                        <hr/>
+
+                        <h6 class="mb-1">Atajos</h6>
+                        <ul class="list-unstyled small">
+                            <li>• Cantidad: número entero (mín 1)</li>
+                            <li>• Fecha entrega: formato local</li>
+                            <li>• Cliente: selección obligatoria</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+</html>

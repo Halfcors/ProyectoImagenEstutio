@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	  xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+	  
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicoon.ico">
+    <title>Imagen Estudio</title>
+
+    <link href="/assets/extra-libs/c3/c3.min.css" rel="stylesheet">
+    <link href="/assets/libs/chartist/dist/chartist.min.css" rel="stylesheet">
+    <link href="/assets/extra-libs/jvector/jquery-jvectormap-2.0.2.css" rel="stylesheet" />
+
+    <link href="/dist/css/style.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="preloader">
+    <div class="lds-ripple">
+        <div class="lds-pos"></div>
+        <div class="lds-pos"></div>
+    </div>
+</div>
+
+<div id="main-wrapper" data-theme="light" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full"
+     data-sidebar-position="fixed" data-header-position="fixed" data-boxed-layout="full">
+
+    <!-- TOPBAR -->
+    <header class="topbar" data-navbarbg="skin6">
+        <nav class="navbar top-navbar navbar-expand-lg">
+            <div class="navbar-header" data-logobg="skin6">
+
+                <a class="nav-toggler waves-effect waves-light d-block d-lg-none" href="javascript:void(0)">
+                    <i class="ti-menu ti-close"></i>
+                </a>
+
+                <!-- LOGO -->
+                <div class="navbar-brand">
+                    <a th:href="@{/}">
+                        <img src="/assets/images/logo.jpeg" alt="Logo" class="img-fluid">
+                    </a>
+                </div>
+
+                <a class="topbartoggler d-block d-lg-none waves-effect waves-light" href="javascript:void(0)"
+                   data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+                   aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="ti-more"></i>
+                </a>
+            </div>
+
+            <div class="navbar-collapse collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav float-left me-auto ms-3 ps-1"></ul>
+
+                <ul class="navbar-nav float-end">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="javascript:void(0)" data-bs-toggle="dropdown"
+                           aria-haspopup="true" aria-expanded="false">
+
+						   <!-- plantillaui.html: IMAGEN SIMPLE sin timestamp -->
+						   <img sec:authorize="hasRole('ADMIN')"
+						        th:src="@{/assets/images/users/admin.jpg}"
+						        alt="user" class="rounded-circle" width="40"/>
+
+						   <img sec:authorize="hasRole('OPERADOR')"
+						        th:src="@{/assets/images/users/operador.jpg}"
+						        alt="user" class="rounded-circle" width="40"/>
+						 
+
+
+
+
+                            <span class="ms-2 d-none d-lg-inline-block">
+                                <span>Hola,</span>
+								<span class="text-dark" sec:authentication="name">Usuario</span>
+                                <i data-feather="chevron-down" class="svg-icon"></i>
+                            </span>
+                        </a>
+
+                        <div class="dropdown-menu dropdown-menu-end dropdown-menu-right user-dd animated flipInY">
+                            
+							<a class="dropdown-item" th:href="@{/password/cambiar}">
+							  <i data-feather="key" class="svg-icon me-2 ms-1"></i>
+							  Cambiar contraseña
+							</a>
+
+							
+                            <div class="dropdown-divider"></div>
+
+                          
+
+                            <div class="dropdown-divider"></div>
+
+                            <!-- LOGOUT: debe ser POST -->
+                            <form th:action="@{/logout}" method="post" style="margin:0;">
+                                <button type="submit" class="dropdown-item" style="border:0; background:none; width:100%; text-align:left;">
+                                    <i data-feather="power" class="svg-icon me-2 ms-1"></i>
+                                    Salir
+                                </button>
+                            </form>
+
+                            <div class="dropdown-divider"></div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO CENTRAL (donde se cargan tus páginas hijas) -->
+	<!-- CONTENIDO CENTRAL (donde se cargan tus páginas hijas) -->
+	<div class="container-fluid app-content-fix">
+	    <div class="card">
+	        <div class="card-body">
+	            <section layout:fragment="espaciopaginas"></section>
+	        </div>
+	    </div>
+	</div>
+
+	<!-- ✅ FIX: evita que el contenido se meta debajo del sidebar -->
+	<style>
+	  /* Mueve el contenido a la derecha para que no quede bajo el sidebar */
+	  .app-content-fix{
+	      margin-left: 260px; /* ajusta si tu sidebar es diferente */
+	      padding-top: 20px;
+
+	      /* CLAVE: que el contenido no se salga de la pantalla */
+	      width: calc(100% - 260px);
+	  }
+
+	  /* CLAVE: si hay tablas grandes, permitir scroll horizontal */
+	  .app-content-fix .card-body{
+	      overflow-x: auto;
+	  }
+
+	  /* En pantallas pequeñas (celular), el sidebar se colapsa */
+	  @media (max-width: 991px){
+	      .app-content-fix{
+	          margin-left: 0;
+	          width: 100%;
+	      }
+	  }
+	</style>
+
+    <!-- SIDEBAR -->
+    <aside class="left-sidebar" data-sidebarbg="skin6">
+        <div class="scroll-sidebar" data-sidebarbg="skin6">
+            <nav class="sidebar-nav">
+                <ul id="sidebarnav">
+
+                    <li class="sidebar-item">
+                        <a class="sidebar-link sidebar-link" th:href="@{/}" aria-expanded="false">
+                            <i data-feather="home" class="feather-icon"></i>
+                            <span class="hide-menu">Inicio</span>
+                        </a>
+                    </li>
+
+                    <li class="list-divider"></li>
+                    <li class="nav-small-cap"><span class="hide-menu">Menú</span></li>
+
+                    <!-- Clientes -->
+                    <li class="sidebar-item">
+                        <a class="sidebar-link has-arrow" href="javascript:void(0)" aria-expanded="false">
+                            <i data-feather="file-text" class="feather-icon"></i>
+                            <span class="hide-menu">Clientes</span>
+                        </a>
+                        <ul aria-expanded="false" class="collapse first-level base-level-line">
+                            <li class="sidebar-item">
+								<a th:href="@{/cliente/nuevo}" class="sidebar-link">
+                                    <span class="hide-menu">Nuevo Cliente</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item">
+								<a th:href="@{/cliente/listar}" class="sidebar-link">
+                                    <span class="hide-menu">Lista Clientes</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+					<li class="sidebar-item" sec:authorize="hasRole('ADMIN')">
+					    <a class="sidebar-link sidebar-link"
+					       th:href="@{/usuario/listar}"
+					       aria-expanded="false">
+					        <i data-feather="users" class="feather-icon"></i>
+					        <span class="hide-menu">Usuarios</span>
+					    </a>
+					</li>
+
+                    <!-- Pedidos -->
+                    <li class="sidebar-item">
+                        <a class="sidebar-link has-arrow" href="javascript:void(0)" aria-expanded="false">
+                            <i data-feather="grid" class="feather-icon"></i>
+                            <span class="hide-menu">Pedidos</span>
+                        </a>
+                        <ul aria-expanded="false" class="collapse first-level base-level-line">
+                            <li class="sidebar-item">
+								<a th:href="@{/pedido/nuevo}" class="sidebar-link">
+                                    <span class="hide-menu">Nuevo Pedido</span>
+                                </a>
+                            </li>
+                            <li class="sidebar-item">
+								<a th:href="@{/pedido/listar}" class="sidebar-link">
+                                    <span class="hide-menu">Lista Pedido</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="list-divider"></li>
+                    <li class="nav-small-cap"><span class="hide-menu">Autenticación</span></li>
+
+                    <!-- Login -->
+                    <li class="sidebar-item">
+                        <a class="sidebar-link sidebar-link" th:href="@{/login}" aria-expanded="false">
+                            <i data-feather="lock" class="feather-icon"></i>
+                            <span class="hide-menu">Iniciar Sesión</span>
+                        </a>
+                    </li>
+
+                    <!-- Registrar (IMPORTANTE: aquí estaba mal) -->
+					<li class="sidebar-item" sec:authorize="hasRole('ADMIN')">
+					    <a class="sidebar-link sidebar-link"
+					       th:href="@{/registrar}">
+					        <i data-feather="user-plus" class="feather-icon"></i>
+					        <span class="hide-menu">Crear Usuario</span>
+					    </a>
+					</li>
+
+                    <li class="list-divider"></li>
+                    <li class="nav-small-cap"><span class="hide-menu">Extra</span></li>
+
+                    <!-- Cerrar sesión: POST -->
+                    <li class="sidebar-item">
+                        <form th:action="@{/logout}" method="post" style="margin:0;">
+                            <button type="submit" class="sidebar-link sidebar-link"
+                                    style="border:0; background:none; width:100%; text-align:left;">
+                                <i data-feather="log-out" class="feather-icon"></i>
+                                <span class="hide-menu">Cerrar Sesión</span>
+                            </button>
+                        </form>
+                    </li>
+
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- PAGE WRAPPER -->
+    <div class="page-wrapper">
+
+        <div style="display:flex; flex-direction:column; align-items:center; width:100%; padding-top:20px; font-family:sans-serif;">
+            <h1 style="font-size:2.5rem; color:#1e293b; margin:0;">Sistema Imagen Estudio</h1>
+            <p style="font-size:1rem; color:#64748b; font-weight:bold; margin-top:5px; text-transform:uppercase;">
+                ¡¡BIENVENIDOS!!
+            </p>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4 col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <img src="/assets/images/image.jpg" alt="" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <img src="/assets/images/2.jpg" alt="" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-12">
+                <div class="card">
+                    <div class="card-body">
+                        <img src="/assets/images/image2.jpg" alt="" class="img-fluid">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer text-center text-muted">
+            Todos los derechos reservados. Diseño y desarrollo por @DCWSystem
+        </footer>
+    </div>
+</div>
+
+<!-- JS -->
+<script src="/assets/libs/jquery/dist/jquery.min.js"></script>
+<script src="/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="/dist/js/app-style-switcher.js"></script>
+<script src="/dist/js/feather.min.js"></script>
+<script src="/assets/libs/perfect-scrollbar/dist/perfect-scrollbar.jquery.min.js"></script>
+<script src="/dist/js/sidebarmenu.js"></script>
+<script src="/dist/js/custom.min.js"></script>
+
+<script src="/assets/extra-libs/c3/d3.min.js"></script>
+<script src="/assets/extra-libs/c3/c3.min.js"></script>
+<script src="/assets/libs/chartist/dist/chartist.min.js"></script>
+<script src="/assets/libs/chartist-plugin-tooltips/dist/chartist-plugin-tooltip.min.js"></script>
+<script src="/assets/extra-libs/jvector/jquery-jvectormap-2.0.2.min.js"></script>
+<script src="/assets/extra-libs/jvector/jquery-jvectormap-world-mill-en.js"></script>
+<script src="/dist/js/pages/dashboards/dashboard1.min.js"></script>
+
+</body>
+</html>

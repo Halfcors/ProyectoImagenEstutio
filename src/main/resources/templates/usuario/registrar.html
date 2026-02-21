@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html dir="ltr"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <link rel="icon" type="image/png" sizes="16x16" th:href="@{/assets/images/favicoon.ico}">
+    <title>Registrar</title>
+
+    <!-- Custom CSS -->
+    <link th:href="@{/dist/css/style.min.css}" rel="stylesheet">
+</head>
+
+<body>
+<div class="main-wrapper">
+
+    <div class="preloader">
+        <div class="lds-ripple">
+            <div class="lds-pos"></div>
+            <div class="lds-pos"></div>
+        </div>
+    </div>
+
+    <div class="auth-wrapper d-flex no-block justify-content-center align-items-center position-relative"
+         th:style="|background:url('@{/assets/images/big/auth-bg.jpg}') no-repeat center center;|">
+
+        <div class="auth-box row text-center">
+
+            <div class="col-lg-7 col-md-5 modal-bg-img"
+                 th:style="|background-image:url('@{/assets/images/big/imge.webp}');|">
+            </div>
+
+            <div class="col-lg-5 col-md-7 bg-white">
+                <div class="p-3">
+
+                    <img th:src="@{/assets/images/big/icon.png}" alt="wrapkit">
+                    <h2 class="mt-3 text-center">Regístrate</h2>
+
+                    <!-- ✅ MENSAJE DE ERROR / OK (opcional) -->
+                    <div th:if="${msg}" class="alert alert-success mt-2" th:text="${msg}"></div>
+                    <div th:if="${error}" class="alert alert-danger mt-2" th:text="${error}"></div>
+
+                    <!-- ✅ FORM REAL: guarda en /usuario/guardar -->
+                    <form class="mt-4"
+                          th:action="@{/usuario/guardar}"
+                          method="post"
+                          th:object="${usuario}">
+                        <div class="row">
+
+                            <!-- username -->
+                            <div class="col-lg-12">
+                                <div class="form-group mb-3">
+                                    <input class="form-control"
+                                           type="text"
+                                           th:field="*{username}"
+                                           placeholder="username"
+                                           required>
+                                </div>
+                            </div>
+
+                            <!-- nombre -->
+                            <div class="col-lg-12">
+                                <div class="form-group mb-3">
+                                    <input class="form-control"
+                                           type="text"
+                                           th:field="*{nombre}"
+                                           placeholder="nombre"
+                                           required>
+                                </div>
+                            </div>
+
+                            <!-- correo -->
+                            <div class="col-lg-12">
+                                <div class="form-group mb-3">
+                                    <input class="form-control"
+                                           type="email"
+                                           th:field="*{correo}"
+                                           placeholder="correo"
+                                           required>
+                                </div>
+                            </div>
+
+                            <!-- password -->
+                            <div class="col-lg-12">
+                                <div class="form-group mb-3">
+                                    <input class="form-control"
+                                           type="password"
+                                           th:field="*{password}"
+                                           placeholder="password"
+                                           required>
+                                </div>
+                            </div>
+
+                            <!-- rol -->
+                            <div class="col-lg-12">
+                                <div class="form-group mb-3">
+                                    <select class="form-control" th:field="*{rol}" required>
+                                        <option value="" disabled selected>Seleccione un rol</option>
+                                        <option value="OPERADOR">OPERADOR</option>
+                                        <option value="ADMIN">ADMIN</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-12 text-center">
+                                <button type="submit" class="btn w-100 btn-dark">Registrarte</button>
+                            </div>
+
+                            <div class="col-lg-12 text-center mt-3">
+                                <a th:href="@{/usuario/listar}">Volver a lista de usuarios</a> |
+                                <a th:href="@{/}">Volver al inicio</a>
+                            </div>
+
+                            <div class="col-lg-12 text-center mt-4">
+                                ¿Ya tienes una cuenta?
+                                <a th:href="@{/login}" class="text-danger">Inicia sesión</a>
+                            </div>
+
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<script th:src="@{/assets/libs/jquery/dist/jquery.min.js}"></script>
+<script th:src="@{/assets/libs/popper.js/dist/umd/popper.min.js}"></script>
+<script th:src="@{/assets/libs/bootstrap/dist/js/bootstrap.min.js}"></script>
+
+<script>
+    $(".preloader").fadeOut();
+</script>
+</body>
+</html>

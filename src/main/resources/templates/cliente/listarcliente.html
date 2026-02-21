@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{plantilla/plantillaui}">
+
+<section layout:fragment="espaciopaginas">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Lista de Clientes</h3>
+
+        <a th:href="@{/cliente/nuevo}" class="btn btn-primary">
+            + Nuevo Cliente
+        </a>
+    </div>
+
+    <!-- Mensaje de éxito -->
+    <div th:if="${msg}" class="alert alert-success" th:text="${msg}"></div>
+
+    <!-- Mensaje de error -->
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div class="card">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-light">
+                    <tr>
+                        <th style="width:60px;">ID</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Teléfono</th>
+                        <th>Observaciones</th>
+                        <th>Creado En</th>
+                        <th style="width:140px;">Acciones</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="c : ${clientes}">
+                        <td th:text="${c.id}"></td>
+                        <td th:text="${c.nombre}"></td>
+                        <td th:text="${c.correo}"></td>
+                        <td th:text="${c.telefono}"></td>
+                        <td th:text="${c.observaciones}"></td>
+                        <td th:text="${c.creadoEn}"></td>
+
+                        <td>
+
+                            <!-- SOLO ADMIN VE EL BOTÓN ELIMINAR -->
+                            <th:block th:if="${isAdmin}">
+								<form th:action="@{/cliente/eliminar/{id}(id=${c.id})}"
+								      method="post"
+								      style="display:inline;"
+								      onsubmit="return confirm('¿Seguro que deseas eliminar este cliente?');">
+
+								    <button type="submit" class="btn btn-sm btn-danger">
+								        Eliminar
+								    </button>
+								</form>
+                            </th:block>
+
+                            <!-- MENSAJE PARA COLABORADOR -->
+                            <th:block th:if="${!isAdmin}">
+                                <span class="text-muted fst-italic">
+                                    Sin permisos
+                                </span>
+                            </th:block>
+
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+</html>

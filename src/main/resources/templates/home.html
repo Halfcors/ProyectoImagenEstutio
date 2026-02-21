@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{plantilla/plantillaui}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio - Imagen Estudio</title>
+</head>
+
+<body>
+
+<section layout:fragment="espaciopaginas">
+
+    <div class="container-fluid">
+
+        <!-- Bienvenida -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h2 class="mb-1">Sistema Imagen Estudio</h2>
+                        <p class="text-muted mb-0">
+                            Gestión de clientes, pedidos y usuarios
+                        </p>
+                        <p class="mt-2 mb-0">
+                            <span class="text-dark">Hola, </span>
+                            <strong sec:authentication="name">Usuario</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tarjetas -->
+        <div class="row">
+
+            <!-- Clientes -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card">
+                    <img src="/assets/images/image.jpg"
+                         class="card-img-top"
+                         style="height:220px; object-fit:cover;"
+                         alt="Clientes">
+                    <div class="card-body">
+                        <h4 class="card-title">Clientes</h4>
+                        <p class="card-text text-muted">
+                            Registra y administra tu base de clientes.
+                        </p>
+                        <div class="d-flex gap-2">
+                            <a th:href="@{/cliente/listar}" class="btn btn-primary">Ver lista</a>
+                            <a th:href="@{/cliente/nuevo}" class="btn btn-outline-primary">Nuevo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pedidos -->
+            <div class="col-lg-4 col-md-6">
+                <div class="card">
+                    <img src="/assets/images/2.jpg"
+                         class="card-img-top"
+                         style="height:220px; object-fit:cover;"
+                         alt="Pedidos">
+                    <div class="card-body">
+                        <h4 class="card-title">Pedidos</h4>
+                        <p class="card-text text-muted">
+                            Crea pedidos y controla la información.
+                        </p>
+                        <div class="d-flex gap-2">
+                            <a th:href="@{/pedido/listar}" class="btn btn-primary">Ver lista</a>
+                            <a th:href="@{/pedido/nuevo}" class="btn btn-outline-primary">Nuevo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Usuarios (solo admin) -->
+            <div class="col-lg-4 col-md-12" sec:authorize="hasRole('ADMIN')">
+                <div class="card">
+                    <img src="/assets/images/image2.jpg"
+                         class="card-img-top"
+                         style="height:220px; object-fit:cover;"
+                         alt="Usuarios">
+                    <div class="card-body">
+                        <h4 class="card-title">Usuarios</h4>
+                        <p class="card-text text-muted">
+                            Administración de cuentas (solo administrador).
+                        </p>
+                        <div class="d-flex gap-2">
+                            <a th:href="@{/usuario/listar}" class="btn btn-primary">Ver lista</a>
+                            <a th:href="@{/registrar}" class="btn btn-outline-primary">Crear usuario</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- API Clientes (opcional) -->
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="mb-1">Accesos rápidos</h5>
+                        <p class="text-muted mb-2">Opciones de prueba / API</p>
+                        <a th:href="@{/api/clientes}" class="btn btn-outline-secondary">
+                            API Clientes (JSON)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="/plantilla/plantillaui">
+
+<head>
+    <meta charset="utf-8">
+    <title>Nuevo Cliente</title>
+</head>
+
+<body>
+<div layout:fragment="espaciopaginas">
+
+    <div class="page-wrapper">
+        <div class="page-breadcrumb">
+            <div class="row">
+                <div class="col-7 align-self-center">
+                    <h4 class="page-title text-truncate text-dark font-weight-medium mb-1">
+                        Nuevo Cliente
+                    </h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fluid">
+
+            <!-- MENSAJES -->
+            <div th:if="${error}" class="alert alert-danger" role="alert">
+                <span th:text="${error}"></span>
+            </div>
+
+            <div th:if="${msg}" class="alert alert-success" role="alert">
+                <span th:text="${msg}"></span>
+            </div>
+            <!-- FIN MENSAJES -->
+
+            <!-- FORMULARIO -->
+            <form th:action="@{/cliente/guardar}"
+                  th:object="${cliente}"
+                  method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{nombre}"
+                           maxlength="20"
+                           placeholder="Nombre y Apellido"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Correo Electrónico</label>
+                    <input type="email"
+                           class="form-control"
+                           th:field="*{correo}"
+                           maxlength="50"
+                           placeholder="abc@example.com"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Teléfono</label>
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{telefono}"
+                           maxlength="10"
+                           placeholder="0999999999"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Observación</label>
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{observaciones}"
+                           maxlength="200"
+                           placeholder="Detalle del cliente">
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Enviar
+                </button>
+
+                <a th:href="@{/cliente/listar}" class="btn btn-secondary">
+                    Cancelar
+                </a>
+
+            </form>
+            <!-- FIN FORMULARIO -->
+
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

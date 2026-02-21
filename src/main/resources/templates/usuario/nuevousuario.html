@@ -1,0 +1,52 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title>Nuevo Usuario</title>
+</head>
+<body>
+
+<h1>Nuevo Usuario</h1>
+
+<!-- Mensaje -->
+<div th:if="${msg}" th:text="${msg}" style="color:green; margin:10px 0;"></div>
+
+<form th:action="@{/usuario/guardar}" th:object="${usuario}" method="post">
+
+  <div>
+    <label>Username:</label>
+    <input type="text" th:field="*{username}" required>
+  </div>
+
+  <div>
+    <label>Nombre:</label>
+    <input type="text" th:field="*{nombre}" required>
+  </div>
+
+  <div>
+    <label>Correo:</label>
+    <input type="email" th:field="*{correo}" required>
+  </div>
+
+  <div>
+    <label>Contraseña:</label>
+    <!-- IMPORTANTE: debe ir a passwordHash -->
+    <input type="password" th:field="*{password}" required>
+  </div>
+
+  <div>
+    <label>Rol:</label>
+    <select th:field="*{rol}">
+      <option value="OPERADOR">OPERADOR (Empleado)</option>
+      <option value="ADMIN">ADMIN (Dueño)</option>
+    </select>
+  </div>
+  
+
+  <button type="submit">Guardar</button>
+  <a th:href="@{/usuario/listar}">Cancelar</a>
+
+</form>
+
+</body>
+</html>

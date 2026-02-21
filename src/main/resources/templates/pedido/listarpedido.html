@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{plantilla/plantillaui}">
+
+<body>
+
+<section layout:fragment="espaciopaginas">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Lista de Pedidos</h3>
+
+        <a th:href="@{/pedido/nuevo}" class="btn btn-primary">
+            + Nuevo Pedido
+        </a>
+    </div>
+
+    <div th:if="${msg}" class="alert alert-success" th:text="${msg}"></div>
+
+    <div class="card">
+        <div class="card-body">
+
+            <!-- ✅ Solución: scroll horizontal dentro del card, NO en toda la página -->
+            <div class="table-responsive" style="overflow-x:auto;">
+                <!-- ✅ min-width controla que NO se aplaste feo; si no cabe, aparece scroll -->
+                <table class="table table-bordered table-hover align-middle mb-0" style="min-width: 980px;">
+
+                    <thead class="table-light">
+                    <tr>
+                        <th style="width:70px;">ID</th>
+                        <th style="min-width:240px;">Descripción</th>
+                        <th style="width:120px;">Tipo</th>
+                        <th style="width:100px;">Cantidad</th>
+                        <th style="min-width:180px;">Cliente</th>
+                        <th style="width:150px;">Fecha Entrega</th>
+
+                        <!-- ✅ En pantallas pequeñas se oculta para que no se coma el espacio -->
+                        <th class="d-none d-lg-table-cell" style="width:220px;">Creado En</th>
+
+                        <th style="width:140px;">Acciones</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="p : ${pedidos}">
+                        <td th:text="${p.id}"></td>
+
+                        <!-- ✅ Evita que una descripción larga rompa todo -->
+                        <td class="text-truncate" style="max-width: 320px;"
+                            th:text="${p.descripcion}"></td>
+
+                        <td>
+                            <span class="badge bg-info text-dark" th:text="${p.tipo}">TIPO</span>
+                        </td>
+
+                        <td th:text="${p.cantidad}"></td>
+
+                        <td class="text-truncate" style="max-width: 240px;"
+                            th:text="${p.cliente != null ? p.cliente.nombre : 'Sin cliente'}"></td>
+
+                        <td th:text="${p.fechaEntrega}"></td>
+
+                        <td class="d-none d-lg-table-cell" th:text="${p.creadoEn}"></td>
+
+                        <td>
+                            <a class="btn btn-sm btn-danger"
+                               th:href="@{/pedido/eliminar/{id}(id=${p.id})}"
+                               sec:authorize="hasRole('ADMIN')"
+                               onclick="return confirm('¿Seguro que deseas eliminar este pedido?');">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+</body>
+</html>
